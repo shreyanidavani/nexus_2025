@@ -1,0 +1,257 @@
+/* ============================================================
+   NEXUS 2025 — Global Styles
+   All CSS variables, resets, animations, and shared utilities
+   ============================================================ */
+
+/* ---- CSS Variables (Design Tokens) ---- */
+:root {
+  --c1: #00f5ff;          /* Neon cyan - primary accent */
+  --c2: #7b2fff;          /* Electric purple - secondary accent */
+  --c3: #ff00c8;          /* Hot pink - tertiary accent */
+  --bg: #030712;          /* Main background */
+  --bg2: #0a0f1e;         /* Slightly lighter surface */
+  --bg3: #0d1629;         /* Card hover surface */
+  --glass: rgba(0, 245, 255, 0.04);
+  --glassborder: rgba(0, 245, 255, 0.15);
+  --text: #e2f0ff;
+  --muted: #6b8dad;
+  --card: #080e1f;
+}
+
+/* ---- Light mode overrides ---- */
+body.light {
+  --bg: #f0f4ff;
+  --bg2: #e8eeff;
+  --bg3: #dce5ff;
+  --card: #ffffff;
+  --text: #0a1628;
+  --muted: #5a6e8a;
+  --glassborder: rgba(123, 47, 255, 0.2);
+  --glass: rgba(123, 47, 255, 0.04);
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  font-size: 16px;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ---- Custom Scrollbar ---- */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--c2); border-radius: 2px; }
+
+/* ---- Scroll Progress Bar ---- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c2), var(--c1));
+  z-index: 9999;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ---- Particles Container ---- */
+.particles-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+/* ---- Grid Overlay (Hero background) ---- */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ---- Section Shared Styles ---- */
+.section-wrapper {
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--c2);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-title span {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-line {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c2), var(--c1));
+  margin-top: 1rem;
+}
+
+/* ---- Shared Button Styles ---- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--c2), var(--c1));
+  color: var(--bg);
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  padding: 14px 32px;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+  box-shadow: 0 0 30px rgba(123, 47, 255, 0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--c1);
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  padding: 13px 32px;
+  border: 1px solid var(--c1);
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+.btn-outline:hover {
+  background: rgba(0, 245, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+}
+
+/* ---- Card Corner Decoration ---- */
+.card-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 2px solid var(--c1);
+  border-right: 2px solid var(--c1);
+}
+
+/* ---- Timeline ---- */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--c2), var(--c1), var(--c2));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 2rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -2.35rem;
+  top: 0.4rem;
+  width: 14px;
+  height: 14px;
+  background: var(--c2);
+  border: 2px solid var(--c1);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--c1);
+}
+
+.timeline-time {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--c1);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.timeline-event {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.timeline-desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---- Responsive Mobile Nav ---- */
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 4rem 1rem;
+  }
+}
